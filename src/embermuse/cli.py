@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Iterable
 
+from .storage import append_entry
+
 
 @dataclass
 class EntryHint:
@@ -37,11 +39,12 @@ def build_parser() -> argparse.ArgumentParser:
 def handle_log(args: argparse.Namespace) -> None:
     energy = args.energy
     tags = args.tags or []
-    print("Captured spark:", args.note)
-    print("Energy:", energy, "/ 5")
-    if tags:
-        print("Tags:", ", ".join(tags))
-    print("Logged at", datetime.now().strftime("%Y-%m-%d %H:%M"))
+    entry = append_entry(args.note, tags, energy)
+    print("Captured spark:", entry["note"])
+    print("Energy:", entry["energy"], "/ 5")
+    if entry["tags"]:
+        print("Tags:", ", ".join(entry["tags"]))
+    print("Logged at", entry["logged_at"])
 
 
 def handle_plan() -> None:
